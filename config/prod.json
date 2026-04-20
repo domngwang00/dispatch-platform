@@ -1,0 +1,41 @@
+{
+  "_comment": "Production environment config. Deploy with: npm run deploy:prod",
+  "env": "prod",
+  "rootDomain": "example.com",
+  "vpcCidr": "10.12.0.0/16",
+  "aurora": {
+    "minAcu": 1,
+    "maxAcu": 16,
+    "_note": "Raise maxAcu if Aurora connections alarm fires during peak send campaigns"
+  },
+  "sendWorker": {
+    "reservedConcurrency": 30,
+    "_note": "30 = ~100 sends/sec at 55s avg timeout. Matches target of 1M/day in 3h window.",
+    "sqsBatchSize": 10,
+    "sqsVisibilityTimeoutSeconds": 60,
+    "sqsMaxReceiveCount": 3
+  },
+  "cognito": {
+    "userPoolId": "REPLACE_WITH_PROD_COGNITO_POOL_ID",
+    "appClientId": "REPLACE_WITH_PROD_COGNITO_APP_CLIENT_ID"
+  },
+  "ses": {
+    "marketingConfigSet": "marketing-prod",
+    "transactionalConfigSet": "transactional-prod",
+    "marketingIpPool": "email-marketing-prod",
+    "transactionalIpPool": "email-transactional-prod",
+    "mailDomain": "mail.example.com",
+    "bounceDomain": "bounce.mail.example.com",
+    "notificationsDomain": "notifications.example.com",
+    "_ipPoolNote": "Lease dedicated IPs in SES console before deploying. Warm-up period: 4-6 weeks."
+  },
+  "dns": {
+    "dmarcRecord": "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@example.com; ruf=mailto:dmarc-reports@example.com; pct=100",
+    "_note": "Advance DMARC to p=reject only after 8 consecutive weeks of clean aggregate reports."
+  },
+  "unsubscribe": {
+    "baseUrl": "https://unsub.example.com"
+  },
+  "deletion_protection": true,
+  "aurora_deletion_policy": "RETAIN"
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "Dev environment config. Deploy with: npm run deploy:dev",
+  "env": "dev",
+  "rootDomain": "dev.example.com",
+  "vpcCidr": "10.10.0.0/16",
+  "aurora": {
+    "minAcu": 0.5,
+    "maxAcu": 4
+  },
+  "sendWorker": {
+    "reservedConcurrency": 5,
+    "sqsBatchSize": 10,
+    "sqsVisibilityTimeoutSeconds": 60,
+    "sqsMaxReceiveCount": 3
+  },
+  "cognito": {
+    "userPoolId": "REPLACE_WITH_DEV_COGNITO_POOL_ID",
+    "appClientId": "REPLACE_WITH_DEV_COGNITO_APP_CLIENT_ID"
+  },
+  "ses": {
+    "marketingConfigSet": "marketing-dev",
+    "transactionalConfigSet": "transactional-dev",
+    "marketingIpPool": "email-marketing-dev",
+    "transactionalIpPool": "email-transactional-dev",
+    "mailDomain": "mail.dev.example.com",
+    "bounceDomain": "bounce.mail.dev.example.com",
+    "notificationsDomain": "notifications.dev.example.com"
+  },
+  "dns": {
+    "dmarcRecord": "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@dev.example.com",
+    "_note": "DMARC starts at p=quarantine. Advance to p=reject after 8 weeks of clean reports."
+  },
+  "unsubscribe": {
+    "baseUrl": "https://unsub.dev.example.com"
+  }
+}
